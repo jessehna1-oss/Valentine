@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine 💘</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+
+body {
+    height:100vh;
+    background-image:url("background.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+#startScreen {
+    position:fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.8);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    z-index:999;
+    cursor:pointer;
+    text-align:center;
+    padding:20px;
+}
+
+.container {
+    position: relative;
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 20px;
+    text-align:center;
+    color:white;
+    width: 90%;
+    max-width:420px;
+}
+
+h1 { margin-bottom:30px; font-size:26px; line-height:1.4; }
+
+.buttons { position:relative; height:140px; }
+
+button {
+    padding:15px 32px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    position:absolute;
+    transition: all 0.25s ease;
+}
+
+#yes { background:#ff4d6d; color:white; left:20px; bottom:0; }
+#no { background:#ddd; color:black; right:20px; bottom:0; }
+
+.callout {
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ff4d6d;
+    color:white;
+    padding:12px 22px;
+    border-radius:20px;
+    font-size:16px;
+    display:none;
+    z-index:998;
+}
+</style>
+</head>
+<body>
+
+<audio id="song" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="startScreen">💖 Tap anywhere to start your Valentine surprise 💖</div>
+
+<div class="callout" id="callout">Focus Asma 😌</div>
+
+<div class="container" id="container">
+    <h1>Asma Hassan 💖<br>Will you be my Valentine?</h1>
+    <div class="buttons">
+        <button id="yes">Yes 💘</button>
+        <button id="no">No 🙃</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const callout = document.getElementById("callout");
+const container = document.getElementById("container");
+const song = document.getElementById("song");
+const startScreen = document.getElementById("startScreen");
+
+// Show callout temporarily
+function showCallout() {
+    callout.style.display = "block";
+    setTimeout(() => callout.style.display = "none", 1000);
+}
+
+// Move No button inside container
+function moveNo() {
+    const containerRect = container.getBoundingClientRect();
+    const offsetX = (Math.random() > 0.5 ? 1 : -1) * (100 + Math.random()*100);
+    const offsetY = (Math.random() > 0.5 ? 1 : -1) * (100 + Math.random()*100);
+
+    let newX = noBtn.offsetLeft + offsetX;
+    let newY = noBtn.offsetTop + offsetY;
+
+    newX = Math.max(0, Math.min(containerRect.width - noBtn.offsetWidth, newX));
+    newY = Math.max(0, Math.min(containerRect.height - noBtn.offsetHeight, newY));
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+
+    yesBtn.style.transform = "scale(1.15)";
+    showCallout();
+}
+
+// Start music and remove start screen
+startScreen.addEventListener("click", () => {
+    song.play().catch(()=>{});
+    startScreen.style.display = "none";
+});
+
+// Event listeners
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+    song.play().catch(()=>{});
+    document.body.innerHTML = `
+    <div style="height:100vh; display:flex; justify-content:center; align-items:center;
+    background:black; color:white; font-size:28px; text-align:center; padding:20px;">
+    💖 YES 💖<br><br>Happy Valentine’s Day Asma Hassan 😍
+    </div>`;
+});
+</script>
+
+</body>
+</html>
